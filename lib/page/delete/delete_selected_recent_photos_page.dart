@@ -4,6 +4,7 @@ import 'package:ddundddun/widgets/selectable_image_grid.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:provider/provider.dart';
+import 'package:ddundddun/constants/app_constants.dart';
 
 class DeleteSelectedRecentPhotosPageModel extends ChangeNotifier with ImageDeletionMixin {
   List<QueryDocumentSnapshot> _imageDocs = [];
@@ -16,7 +17,7 @@ class DeleteSelectedRecentPhotosPageModel extends ChangeNotifier with ImageDelet
     Query query = FirebaseFirestore.instance
         .collection('images')
         .orderBy('timestamp', descending: true)
-        .limit(45); // 불러올 이미지 개수
+        .limit(AppConstants.initialLoadCount);
 
     if (lastDocument != null) {
       query = query.startAfterDocument(lastDocument);
@@ -37,8 +38,10 @@ class DeleteSelectedRecentPhotosPageModel extends ChangeNotifier with ImageDelet
   }
 
   Future<void> deleteSelectedImages() async {
-    final batchSize = 10;
+    final batchSize = AppConstants.deleteBatchSize;
     final batches = _selectedImageIds.length ~/ batchSize + 1;
+    int successCount = 0;
+    int failCount = 0;
 
     for (int i = 0; i < batches; i++) {
       final start = i * batchSize;
@@ -47,13 +50,22 @@ class DeleteSelectedRecentPhotosPageModel extends ChangeNotifier with ImageDelet
       for (final imageId in batchImageIds) {
         final doc = _imageDocs.firstWhere((doc) => doc.id == imageId);
         final url = doc.get('url') as String;  // get() 메서드 사용
-        await deleteCloudinaryImage(url, imageId);
+        final result = await deleteCloudinaryImage(url, imageId);
+        if (result.isSuccess) {
+          successCount++;
+        } else {
+          failCount++;
+          print('이미지 삭제 실패: ${result.error}');
+        }
       }
     }
 
     _selectedImageIds.clear();
     _imageDocs.clear();
     await fetchImages();
+    
+    // 삭제 결과를 사용자에게 알려줄 수 있음
+    print('삭제 완료: 성공 $successCount개, 실패 $failCount개');
   }
 
   void clearImageCache() {
@@ -94,7 +106,7 @@ class _DeleteSelectedRecentPhotosPageState extends State<DeleteSelectedRecentPho
         appBar: AppBar(
           title: const Text(
             '최신 사진 선택 삭제',
-            style: TextStyle(fontFamily: 'KoreanFont', color: Colors.white),
+            style: TextStyle(fontFamily: AppConstants.koreanFont, color: Colors.white),
           ),
           backgroundColor: Colors.grey,
           actions: [
@@ -115,8 +127,8 @@ class _DeleteSelectedRecentPhotosPageState extends State<DeleteSelectedRecentPho
                       : null,
                   child: Text(
                     '삭제 ($selectedCount)',
-                    style: const TextStyle(
-                        fontFamily: 'KoreanFont', color: Colors.white),
+                    style: TextStyle(
+                        fontFamily: AppConstants.koreanFont, color: Colors.white),
                   ),
                 );
               },

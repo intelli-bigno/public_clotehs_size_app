@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:ddundddun/page/photo_page.dart';
 import 'package:provider/provider.dart';
+import 'package:ddundddun/widgets/shopping_mall_filter.dart';
+import 'package:ddundddun/constants/app_constants.dart';
 
 class RecentPhotosPageModel extends ChangeNotifier {
   List<QueryDocumentSnapshot> _imageDocs = [];
@@ -10,8 +12,6 @@ class RecentPhotosPageModel extends ChangeNotifier {
   DocumentSnapshot? _lastDocument;
   bool _isLoading = false;
 
-  static const int initialLoadCount = 45; // 처음 로드할 이미지 수
-  static const int additionalLoadCount = 24; // 스크롤 추가로 로드할 이미지 수
 
   List<QueryDocumentSnapshot> get imageDocs => _imageDocs;
 
@@ -29,8 +29,8 @@ class RecentPhotosPageModel extends ChangeNotifier {
         .collection('images')
         .orderBy('timestamp', descending: true)
         .limit(isInitialLoad
-            ? initialLoadCount
-            : additionalLoadCount); // 초기 로드인 경우 더 많은 이미지 로드
+            ? AppConstants.initialLoadCount
+            : AppConstants.additionalLoadCount); // 초기 로드인 경우 더 많은 이미지 로드
 
     if (_lastDocument != null) {
       query = query.startAfterDocument(_lastDocument!);
@@ -88,8 +88,8 @@ class _RecentPhotoPageState extends State<RecentPhotosPage> {
   @override
   void dispose() {
     _scrollController.dispose();  // ScrollController 해제
-    super.dispose();
     PaintingBinding.instance.imageCache.clear();
+    super.dispose();
   }
 
   @override
@@ -116,11 +116,11 @@ class _RecentPhotoPageState extends State<RecentPhotosPage> {
                             : null,
                       ),
                       SliverGrid(
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 3,
-                          crossAxisSpacing: 8,
-                          mainAxisSpacing: 8,
-                          childAspectRatio: 1,
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: AppConstants.imageGridColumns,
+                          crossAxisSpacing: AppConstants.imageGridSpacing,
+                          mainAxisSpacing: AppConstants.imageGridSpacing,
+                          childAspectRatio: AppConstants.imageAspectRatio,
                         ),
                         delegate: SliverChildBuilderDelegate(
                               (context, index) {
@@ -157,37 +157,11 @@ class _RecentPhotoPageState extends State<RecentPhotosPage> {
   Widget _buildFilterCheckboxes() {
     return Consumer<RecentPhotosPageModel>(
       builder: (context, model, child) {
-        return Container(
-          height: 40,
-          color: Colors.grey[200],
-          padding: EdgeInsets.all(3.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              _buildFilterCheckbox('UNBUTTY', model),
-              _buildFilterCheckbox('MYUARIN', model),
-              _buildFilterCheckbox('NONBETTER', model),
-            ],
-          ),
+        return ShoppingMallFilter(
+          selectedFilters: model.selectedFilters,
+          onFilterToggle: model.toggleFilter,
         );
       },
-    );
-  }
-
-  Widget _buildFilterCheckbox(String label, RecentPhotosPageModel model) {
-    return Row(
-      children: [
-        Checkbox(
-          value: model.selectedFilters.contains(label),
-          onChanged: (value) => model.toggleFilter(label),
-        ),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 10,
-          ),
-        ),
-      ],
     );
   }
 

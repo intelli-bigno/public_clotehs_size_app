@@ -105,13 +105,24 @@ class DeleteImagesPageModel extends ChangeNotifier with ImageDeletionMixin {
   }
 
   Future<void> deleteImages() async {
+    int successCount = 0;
+    int failCount = 0;
+    
     for (int i = 0; i < _imagesForDeletion.length; i++) {
       if (_selectedImages[i]) {
         final doc = _imagesForDeletion[i];
         final url = doc.get('url') as String;  // get() 메서드 사용
-        await deleteCloudinaryImage(url, doc.id);
+        final result = await deleteCloudinaryImage(url, doc.id);
+        if (result.isSuccess) {
+          successCount++;
+        } else {
+          failCount++;
+          print('이미지 삭제 실패: ${result.error}');
+        }
       }
     }
+    
+    print('삭제 완료: 성공 $successCount개, 실패 $failCount개');
     await _fetchImagesToDelete();
   }
 }

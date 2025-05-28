@@ -2,12 +2,11 @@ import 'package:ddundddun/widgets/optimized_cached_image.dart';
 import 'package:flutter/material.dart';
 import 'package:ddundddun/page/photo_page.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
-import 'package:crypto/crypto.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import '../main.dart';
+import 'package:ddundddun/functions/image_deletion_mixin.dart';
+import 'package:ddundddun/widgets/shopping_mall_filter.dart';
+import 'package:ddundddun/constants/app_constants.dart';
 
 class CategoryPage extends StatelessWidget {
   final String category;
@@ -24,8 +23,8 @@ class CategoryPage extends StatelessWidget {
         appBar: AppBar(
           backgroundColor: Colors.grey,
           title: Text('$category - $subCategory',
-              style: const TextStyle(
-                  fontFamily: 'KoreanFamily',
+              style: TextStyle(
+                  fontFamily: AppConstants.koreanFont,
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                   color: Colors.white)),
@@ -69,8 +68,8 @@ class CategoryPage extends StatelessWidget {
                       },
                       child: GridView.builder(
                         gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 3,
+                            SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: AppConstants.imageGridColumns,
                           crossAxisSpacing: 1,
                           mainAxisSpacing: 1,
                         ),
@@ -139,40 +138,16 @@ class CategoryPage extends StatelessWidget {
   Widget _buildFilterCheckboxes() {
     return Consumer<CategoryPageModel>(
       builder: (context, model, child) {
-        return Container(
-          height: 40,
-          color: Colors.grey[200],
-          padding: EdgeInsets.all(3.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              _buildFilterCheckbox('UNBUTTY', model),
-              _buildFilterCheckbox('MYUARIN', model),
-              _buildFilterCheckbox('NONBETTER', model),
-            ],
-          ),
+        return ShoppingMallFilter(
+          selectedFilters: model.selectedFilters,
+          onFilterToggle: model.toggleFilter,
         );
       },
     );
   }
-
-  Widget _buildFilterCheckbox(String label, CategoryPageModel model) {
-    return Row(
-      children: [
-        Checkbox(
-          value: model.selectedFilters.contains(label),
-          onChanged: (value) => model.toggleFilter(label),
-        ),
-        Text(label,
-            style: const TextStyle(
-              fontSize: 10,
-            )),
-      ],
-    );
-  }
 }
 
-class CategoryPageModel extends ChangeNotifier {
+class CategoryPageModel extends ChangeNotifier with ImageDeletionMixin {
   final String category;
   final String subCategory;
   bool isLoading = true;
@@ -232,7 +207,7 @@ class CategoryPageModel extends ChangeNotifier {
       query = query.startAfterDocument(lastDocumentSnapshot);
     }
 
-    query = query.limit(15);
+    query = query.limit(AppConstants.categoryLoadCount);
 
     final querySnapshot = await query.get();
 
@@ -297,31 +272,28 @@ class CategoryPageModel extends ChangeNotifier {
       context: navigatorKey.currentContext!,
       builder: (context) => AlertDialog(
         title:
-            Text('사진 삭제', style: const TextStyle(fontFamily: 'KoreanFamily')),
+            Text('사진 삭제', style: TextStyle(fontFamily: AppConstants.koreanFont)),
         content: Text('선택한 이미지를 삭제하시겠습니까?',
-            style: const TextStyle(fontFamily: 'KoreanFamily')),
+            style: TextStyle(fontFamily: AppConstants.koreanFont)),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
             child:
-                Text('취소', style: const TextStyle(fontFamily: 'KoreanFamily')),
+                Text('취소', style: TextStyle(fontFamily: AppConstants.koreanFont)),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
             child:
-                Text('삭제', style: const TextStyle(fontFamily: 'KoreanFamily')),
+                Text('삭제', style: TextStyle(fontFamily: AppConstants.koreanFont)),
           ),
         ],
       ),
     );
 
     if (confirm == true) {
-      final apiKey = dotenv.env['API_KEY']!;
-      final apiSecret = dotenv.env['API_SECRET']!;
-      final cloudName = dotenv.env['CLOUD_NAME']!;
-      final cloudinaryUrl = dotenv.env['CLOUDINARY_URL']!;
-      final cloudinaryEndpoint = dotenv.env['CLOUDINARY_URL_ENDPOINT']!;
-
+      int successCount = 0;
+      int failCount = 0;
+      
       for (final imageId in selectedImageIds) {
         final doc = await FirebaseFirestore.instance
             .collection('images')
@@ -330,46 +302,12 @@ class CategoryPageModel extends ChangeNotifier {
         final url = doc.data()?['url'] as String? ?? '';
 
         if (url.isNotEmpty) {
-          final parts = url.split('/');
-          final fileName = parts.last.split('.').first;
-          final folderPathParts = parts.sublist(7, parts.length - 1);
-          final decodedPathParts =
-              folderPathParts.map(Uri.decodeComponent).toList();
-          final publicId = decodedPathParts.join('/') + '/' + fileName;
-
-          final timestamp =
-              (DateTime.now().millisecondsSinceEpoch / 1000).round();
-
-          final params = {
-            'public_id': publicId,
-            'timestamp': timestamp.toString(),
-          };
-
-          final paramString = params.entries
-              .map((entry) => '${entry.key}=${entry.value}')
-              .join('&');
-
-          final signature =
-              sha256.convert(utf8.encode('$paramString$apiSecret')).toString();
-
-          final response = await http.post(
-            Uri.parse('$cloudinaryUrl$cloudName$cloudinaryEndpoint'),
-            body: {
-              ...params,
-              'signature': signature,
-              'api_key': apiKey,
-            },
-            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-          );
-
-          if (response.statusCode == 200) {
-            await FirebaseFirestore.instance
-                .collection('images')
-                .doc(imageId)
-                .delete();
+          final result = await deleteCloudinaryImage(url, imageId);
+          if (result.isSuccess) {
+            successCount++;
           } else {
-            print(
-                'Failed to delete image from Cloudinary. Status code: ${response.statusCode}');
+            failCount++;
+            print('이미지 삭제 실패: ${result.error}');
           }
         }
       }
@@ -377,6 +315,16 @@ class CategoryPageModel extends ChangeNotifier {
       selectedImageIds.clear();
       isSelectionMode = false;
       await loadImageData();
+      
+      // 사용자에게 결과 알림
+      if (navigatorKey.currentContext != null) {
+        ScaffoldMessenger.of(navigatorKey.currentContext!).showSnackBar(
+          SnackBar(
+            content: Text('삭제 완료: 성공 $successCount개${failCount > 0 ? ', 실패 $failCount개' : ''}'),
+            duration: AppConstants.snackBarDuration,
+          ),
+        );
+      }
     }
   }
 }

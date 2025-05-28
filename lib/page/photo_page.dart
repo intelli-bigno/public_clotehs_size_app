@@ -110,17 +110,17 @@ class _PhotoPageState extends State<PhotoPage> with ImageDeletionMixin {
 
     if (shouldDelete == true) {
       try {
-        final success =
+        final result =
             await deleteCloudinaryImage(widget.imageUrl, widget.imageId);
 
-        if (success && mounted) {
+        if (result.isSuccess && mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('이미지가 삭제되었습니다')),
           );
           Navigator.pop(context); // 삭제 후 이전 페이지로 이동
         } else if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('이미지 삭제에 실패했습니다')),
+            SnackBar(content: Text('이미지 삭제에 실패했습니다: ${result.error}')),
           );
         }
       } catch (e) {

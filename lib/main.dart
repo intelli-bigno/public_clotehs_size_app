@@ -1,18 +1,17 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:ddundddun/page/category_selection_page.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:ddundddun/page/recent_photos_page.dart';
 import 'package:ddundddun/functions/refresh_count_file_categories.dart';
 import 'package:ddundddun/page/delete/delete_weekend_page.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:provider/provider.dart';
 import 'package:ddundddun/models/radio_view_model.dart';
-import 'package:http/http.dart' as http;
+import 'package:ddundddun/constants/app_categories.dart';
+import 'package:ddundddun/services/image_service.dart';
+import 'package:ddundddun/constants/app_constants.dart';
+import 'package:ddundddun/utils/result.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
@@ -20,9 +19,8 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load(fileName: '.env');
   await Firebase.initializeApp();
-  PaintingBinding.instance.imageCache.maximumSize = 100;
-  PaintingBinding.instance.imageCache.maximumSizeBytes =
-      10 * 1024 * 1024; // 10MB
+  PaintingBinding.instance.imageCache.maximumSize = AppConstants.imageCacheMaxSize;
+  PaintingBinding.instance.imageCache.maximumSizeBytes = AppConstants.imageCacheSizeBytes;
   runApp(
     ChangeNotifierProvider(
       create: (context) => RadioViewModel(),
@@ -41,10 +39,10 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Size App',
       theme: ThemeData(
-        fontFamily: 'EnglishFont',
+        fontFamily: AppConstants.englishFont,
         primarySwatch: Colors.blue,
         textTheme: const TextTheme(
-          titleMedium: TextStyle(fontFamily: 'KoreanFont'), // 디버그 배너 폰트 변경
+          titleMedium: TextStyle(fontFamily: AppConstants.koreanFont), // 디버그 배너 폰트 변경
         ),
       ),
       home: const MyHomePage(),
@@ -66,6 +64,7 @@ class _MyHomePageState extends State<MyHomePage>
   final _countFileCategories = RefreshCountFileCategories(); // 카테고리 파일 개수 새로고침
 
   late RecentPhotosPageModel _recentPhotosPageModel;
+  final ImageService _imageService = ImageService();
 
   @override
   void initState() {
@@ -84,17 +83,11 @@ class _MyHomePageState extends State<MyHomePage>
   @override
   void dispose() {
     _tabController.dispose();
+    _recentPhotosPageModel.dispose();
+    _countFileCategories.dispose();
     super.dispose();
   }
 
-  final clothingCategories = {
-    '아우터': ['가디건', '자켓/코트(숏)', '자켓/코트(롱)', '점퍼', '베스트(패딩조끼)'],
-    '상의': ['티셔츠(긴소매)', '티셔츠(반소매)', '티셔츠(목폴라)', '민소매(조끼)', '블라우스(셔츠)'],
-    '원피스': ['긴팔원피스', '반팔원피스', '민소매원피스', '목폴라원피스'],
-    '패션소품': ['가방', '신발'],
-    '팬츠': ['긴바지', '반바지', '점프수트'],
-    '스커트': ['미니스커트', '롱스커트']
-  };
 
   // 카메라 및 사진, 저장소 접근 권한 요청
   Future<void> _requestPermission() async {
@@ -133,60 +126,18 @@ class _MyHomePageState extends State<MyHomePage>
     }
   }
 
-  Future<String> uploadImageToCloudinary(
-      String imagePath, String cloudinaryImagePath) async {
-    try {
-      var request = http.MultipartRequest(
-        'POST',
-        Uri.parse(
-            'https://api.cloudinary.com/v1_1/${dotenv.env['CLOUD_NAME']}/image/upload'),
-      );
-
-      request.files.add(
-        await http.MultipartFile.fromPath(
-          'file',
-          imagePath,
-        ),
-      );
-
-      request.fields.addAll({
-        'upload_preset': dotenv.env['CLOUDINARY_PRESET']!,
-        'folder': cloudinaryImagePath,
-      });
-
-      final streamedResponse = await request.send();
-      final response = await http.Response.fromStream(streamedResponse);
-
-      if (response.statusCode != 200) {
-        throw Exception('클라우디너리 사진 업로드 실패: ${response.body}');
-      }
-
-      final responseData = json.decode(response.body);
-      return responseData['secure_url'] as String;
-
-    } catch (e) {
-      print('클라우디너리 이미지 업로드에 실패했습니다: $e');
-      return '';
-    }
-  }
 
   Future<void> _takePicture() async {
-    final picker = ImagePicker();
-    final pickedImage = await picker.pickImage(source: ImageSource.camera);
-
+    final pickedImage = await _imageService.pickImageFromCamera();
     if (pickedImage != null) {
-      final imagePath = pickedImage.path;
-      await _showCategoryDialog(imagePath);
+      await _showCategoryDialog(pickedImage.path);
     }
   }
 
   Future<void> _selectImageFromGallery() async {
-    final picker = ImagePicker();
-    final pickedImage = await picker.pickImage(source: ImageSource.gallery);
-
+    final pickedImage = await _imageService.pickImageFromGallery();
     if (pickedImage != null) {
-      final imagePath = pickedImage.path;
-      await _showCategoryDialog(imagePath);
+      await _showCategoryDialog(pickedImage.path);
     }
   }
 
@@ -198,12 +149,12 @@ class _MyHomePageState extends State<MyHomePage>
           title: const Text('Select Category'),
           content: SingleChildScrollView(
             child: ListBody(
-              children: clothingCategories.entries.map((entry) {
+              children: AppCategories.clothingCategories.entries.map((entry) {
                 final category = entry.key;
                 final subCategories = entry.value;
                 return ExpansionTile(
                   title: Text(category,
-                      style: const TextStyle(fontFamily: 'KoreanFont')),
+                      style: TextStyle(fontFamily: AppConstants.koreanFont)),
                   children: subCategories.map((subCategory) {
                     return GestureDetector(
                       onTap: () {
@@ -214,7 +165,7 @@ class _MyHomePageState extends State<MyHomePage>
                         padding: const EdgeInsets.symmetric(
                             vertical: 8.0, horizontal: 16.0),
                         child: Text(subCategory,
-                            style: const TextStyle(fontFamily: 'KoreanFont')),
+                            style: TextStyle(fontFamily: AppConstants.koreanFont)),
                       ),
                     );
                   }).toList(),
@@ -253,7 +204,7 @@ class _MyHomePageState extends State<MyHomePage>
                 const Text(
                   '사진 저장 중...',
                   style: TextStyle(
-                    fontFamily: 'KoreanFont',
+                    fontFamily: AppConstants.koreanFont,
                     fontSize: 16,
                   ),
                 ),
@@ -265,37 +216,28 @@ class _MyHomePageState extends State<MyHomePage>
     );
 
     try {
-      final cloudinaryImagePath = '$category/$subCategory';
-      final imageUrl =
-          await uploadImageToCloudinary(imagePath, cloudinaryImagePath);
-
-      if (imageUrl.isEmpty) {
-        throw Exception('이미지 업로드 실패');
-      }
-
-      // Firestore에 데이터 저장
-      final imageData = {
-        'url': imageUrl,
-        'category': category,
-        'subCategory': subCategory,
-        'timestamp': FieldValue.serverTimestamp(),
-      };
-
-      await FirebaseFirestore.instance.collection('images').add(imageData);
+      final result = await _imageService.uploadAndSaveImage(
+        imagePath: imagePath,
+        category: category,
+        subCategory: subCategory,
+      );
 
       // 로딩 다이얼로그 닫기
       Navigator.pop(context);
+      
+      result.when(
+        success: (imageUrl) async {
 
-      // 저장 완료 메시지
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            '" $category -> $subCategory "에 저장되었습니다.',
-            style: const TextStyle(fontFamily: 'KoreanFont'),
-          ),
-          duration: const Duration(seconds: 2),
-        ),
-      );
+          // 저장 완료 메시지
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                '" $category -> $subCategory "에 저장되었습니다.',
+                style: TextStyle(fontFamily: AppConstants.koreanFont),
+              ),
+              duration: AppConstants.snackBarDuration,
+            ),
+          );
 
       // 이미지 미리보기 표시
       if (mounted) {
@@ -320,25 +262,38 @@ class _MyHomePageState extends State<MyHomePage>
               TextButton(
                 onPressed: () => Navigator.of(context).pop(),
                 child: const Text('확인',
-                    style: TextStyle(fontFamily: 'KoreanFont')),
+                    style: TextStyle(fontFamily: AppConstants.koreanFont)),
               ),
             ],
           ),
         );
       }
+        },
+        failure: (error) {
+          // 에러 메시지 표시
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                error,
+                style: TextStyle(fontFamily: AppConstants.koreanFont),
+              ),
+              backgroundColor: Colors.red,
+              duration: AppConstants.errorSnackBarDuration,
+            ),
+          );
+        },
+      );
     } catch (e) {
-      // 로딩 다이얼로그 닫기
+      // 예상치 못한 에러
       Navigator.pop(context);
-
-      // 에러 메시지 표시
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            '저장 중 오류가 발생했습니다: $e',
-            style: const TextStyle(fontFamily: 'KoreanFont'),
+            AppError.unknownError,
+            style: TextStyle(fontFamily: AppConstants.koreanFont),
           ),
           backgroundColor: Colors.red,
-          duration: const Duration(seconds: 3),
+          duration: AppConstants.errorSnackBarDuration,
         ),
       );
     }
@@ -377,7 +332,7 @@ class _MyHomePageState extends State<MyHomePage>
               onPressed: () {
                 setState(() {
                   _countFileCategories
-                      .countFilesInCategories(clothingCategories);
+                      .countFilesInCategories(AppCategories.clothingCategories);
                 });
               },
             ),

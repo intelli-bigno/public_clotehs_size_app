@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:ddundddun/page/category_page.dart';
 import 'package:ddundddun/functions/refresh_count_file_categories.dart';
 import 'package:provider/provider.dart';
+import 'package:ddundddun/constants/app_categories.dart';
+import 'package:ddundddun/constants/app_constants.dart';
 
 class CategorySelectionPage extends StatefulWidget {
   final Function(String, String)? onCategorySelected;
@@ -21,7 +23,7 @@ class _CategorySelectionPageState extends State<CategorySelectionPage> {
   @override
   void initState() {
     super.initState();
-    _refreshCountFileCategories.countFilesInCategories(clothingCategories);
+    _refreshCountFileCategories.countFilesInCategories(AppCategories.clothingCategories);
   }
 
   @override
@@ -35,20 +37,20 @@ class _CategorySelectionPageState extends State<CategorySelectionPage> {
             child: Consumer<RefreshCountFileCategories>(
               builder: (context, refreshCountFileCategories, child) {
                 return ListView.builder(
-                  itemCount: clothingCategories.length,
+                  itemCount: AppCategories.clothingCategories.length,
                   itemBuilder: (context, index) {
-                    final category = clothingCategories.keys.elementAt(index);
+                    final category = AppCategories.clothingCategories.keys.elementAt(index);
                     return ListTile(
                       title: Text(
                         '$category (${refreshCountFileCategories.fileCounts[category]?.values.reduce((a, b) => a + b) ?? 0})',
                         style: selectedCategory == category
-                            ? const TextStyle(
-                                fontFamily: 'KoreanFont',
+                            ? TextStyle(
+                                fontFamily: AppConstants.koreanFont,
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
                                 color: Colors.black)
-                            : const TextStyle(
-                                fontFamily: 'KoreanFont',
+                            : TextStyle(
+                                fontFamily: AppConstants.koreanFont,
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
                                 color: Colors.white),
@@ -71,16 +73,16 @@ class _CategorySelectionPageState extends State<CategorySelectionPage> {
             flex: 2,
             child: selectedCategory != null
                 ? ListView.builder(
-                    itemCount: clothingCategories[selectedCategory]!.length,
+                    itemCount: AppCategories.clothingCategories[selectedCategory]!.length,
                     itemBuilder: (context, index) {
                       final subCategory =
-                          clothingCategories[selectedCategory]![index];
+                          AppCategories.clothingCategories[selectedCategory]![index];
                       return ListTile(
                         title: Text(
                           '$subCategory  (${_refreshCountFileCategories.fileCounts[selectedCategory]?[subCategory] ?? 0})',
                           style: selectedCategory == subCategory
-                              ? TextStyle(fontFamily: 'KoreanFont',fontSize: 16, color: Colors.black)
-                              : TextStyle(fontFamily: 'KoreanFont',fontSize: 16, color: Colors.white),
+                              ? TextStyle(fontFamily: AppConstants.koreanFont,fontSize: 16, color: Colors.black)
+                              : TextStyle(fontFamily: AppConstants.koreanFont,fontSize: 16, color: Colors.white),
                         ),
                         onTap: () {
                           if (widget.onCategorySelected != null) {
@@ -97,7 +99,7 @@ class _CategorySelectionPageState extends State<CategorySelectionPage> {
                             ).then((result) {
                               if (result != null && result) {
                                 _refreshCountFileCategories
-                                    .countFilesInCategories(clothingCategories);
+                                    .countFilesInCategories(AppCategories.clothingCategories);
                               }
                             });
                           }
@@ -116,11 +118,3 @@ class _CategorySelectionPageState extends State<CategorySelectionPage> {
   }
 }
 
-final Map<String, List<String>> clothingCategories = {
-  '아우터': ['가디건', '자켓/코트(숏)', '자켓/코트(롱)', '점퍼', '베스트(패딩조끼)'],
-  '상의': ['티셔츠(긴소매)', '티셔츠(반소매)', '티셔츠(목폴라)', '민소매(조끼)', '블라우스(셔츠)'],
-  '원피스': ['긴팔원피스', '반팔원피스', '민소매원피스', '목폴라원피스'],
-  '패션소품': ['가방', '신발'],
-  '팬츠': ['긴바지', '반바지', '점프수트'],
-  '스커트': ['미니스커트', '롱스커트'],
-};
