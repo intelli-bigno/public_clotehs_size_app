@@ -1,0 +1,668 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AIAssistantCustomInstructionsStorage">
+    <option name="instructions">
+      <map>
+        <entry key="AIAssistant.VCS.GenerateCommitMessage">
+          <value>
+            <AIAssistantStoredInstruction>
+              <option name="actionId" value="AIAssistant.VCS.GenerateCommitMessage" />
+              <option name="content" value="## 작성 언어&#10;&#10;모든 커밋 메시지는 한글로 작성&#10;영문 기술 용어는 원문 그대로 사용 가능 (예: OAuth, API, UI 등)&#10;한글 맞춤법 검사기 활용 권장&#10;&#10;## 기본 구조&#10;&#10;### 1. 제목 라인&#10;&#10;형식: `{type}: {한글로 된 간단한 설명}`&#10;전체 길이는 50자 이내로 제한&#10;마침표 없이 작성&#10;명령형 현재 시제 사용 (예: &quot;추가하다&quot;, &quot;수정하다&quot; 대신 &quot;추가&quot;, &quot;수정&quot;)&#10;&#10;### 2. 본문&#10;&#10;제목과 본문 사이에 빈 줄 하나 추가&#10;각 줄은 72자 이내로 작성&#10;변경 사항의 &quot;무엇&quot;과 &quot;왜&quot;를 한글로 설명&#10;목록 형태로 작성 시 글머리 기호(-) 사용&#10;&#10;## 커밋 유형 (Type)&#10;&#10;`feat`: 새로운 기능 추가&#10;사용자에게 새로운 가치를 제공하는 기능&#10;API 변경사항 포함&#10;`fix`: 버그 수정&#10;사용자가 영향받는 버그 수정&#10;단순 오타 수정도 포함&#10;`refactor`: 코드 리팩토링&#10;성능 개선이나 구조 개선을 위한 코드 변경&#10;기능 변경 없는 내부 구조 개선&#10;`docs`: 문서 수정&#10;README, WIKI 등 문서 개선&#10;코드 주석 추가 및 변경&#10;`test`: 테스트 코드 관련 변경&#10;테스트 코드 추가/수정&#10;CI 구성 파일 수정&#10;`perf`: 성능 개선&#10;성능 향상을 위한 코드 변경&#10;모니터링 코드 추가&#10;`add`: 코드 외 자원 추가&#10;이미지, 폰트 등 에셋 추가&#10;새로운 의존성 패키지 추가&#10;&#10;## 상세 작성 지침&#10;&#10;### 제목 작성&#10;&#10;한글로 된 동사로 시작하여 명확한 행위 표현&#10;구체적인 범위나 영향도 포함&#10;지나치게 포괄적인 설명 지양&#10;&#10;좋은 예:&#10;&#10;```&#10;feat: 사용자 프로필 이미지 업로드 기능 구현&#10;fix: 장바구니 상품 수량 변경 시 총액 계산 오류 수정&#10;&#10;```&#10;&#10;나쁜 예:&#10;&#10;```&#10;feat: 버그 수정했음&#10;add: 업데이트 완료&#10;&#10;```&#10;&#10;### 본문 작성&#10;&#10;변경 사항을 한글로 상세히 설명&#10;수정 이유와 영향도 명시&#10;관련된 이슈 번호 참조&#10;기술적 설명이 필요한 경우 포함&#10;&#10;## 실전 예시&#10;&#10;### 1. 새 기능 추가&#10;&#10;```&#10;feat: 소셜 로그인 카카오 인증 추가&#10;&#10;OAuth 2.0 프로토콜 기반 카카오 로그인 구현&#10;사용자 프로필 정보 동기화 로직 추가&#10;기존 회원과의 계정 연동 기능 구현&#10;관련 이슈: #123&#10;&#10;```&#10;&#10;### 2. 버그 수정&#10;&#10;```&#10;fix: 대용량 파일 업로드 시 메모리 누수 해결&#10;&#10;파일 스트림 처리 방식을 청크 단위 처리로 변경&#10;메모리 사용량 모니터링 로직 추가&#10;업로드 진행률 표시 버그 함께 수정&#10;성능 개선: 메모리 사용량 75% 감소&#10;&#10;```&#10;&#10;### 3. 코드 개선&#10;&#10;```&#10;refactor: 사용자 인증 모듈 구조 개선&#10;&#10;JWT 토큰 처리 로직을 별도 클래스로 분리&#10;인증 미들웨어 재사용성 개선&#10;에러 처리 일관성 확보&#10;영향 범위: 모든 인증 필요 API&#10;&#10;```&#10;&#10;## 주의사항&#10;&#10;모든 커밋 메시지는 반드시 한글로 작성&#10;하나의 커밋은 하나의 논리적 변경사항만 포함&#10;커밋 메시지만으로도 변경사항을 이해할 수 있도록 작성&#10;임시 커밋 메시지 사용 지양 (예: &quot;작업중&quot;, &quot;임시저장&quot;)&#10;테스트 완료 후 커밋&#10;빌드 오류가 없는지 확인 후 커밋&#10;&#10;## 한글 작성 시 유의사항&#10;&#10;명확하고 간결한 문장으로 작성&#10;불필요한 조사 사용 자제 (예: &quot;~를&quot;, &quot;~의&quot; 등)&#10;기술 용어는 통일성 있게 사용&#10;예: &quot;로그인&quot;으로 통일 (&quot;로그-인&quot;, &quot;로그 인&quot; 사용 지양)&#10;존칭 사용하지 않음&#10;구어체 사용하지 않음 (예: &quot;~했어요&quot;, &quot;~합니다&quot; 대신 &quot;~함&quot; 사용)" />
+            </AIAssistantStoredInstruction>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="AndroidLayouts">
+    <shared>
+      <config />
+    </shared>
+  </component>
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="NONE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="d06e057b-d589-4c48-85cf-65a198c25669" name="Changes" comment="feat: 기본 프로젝트 디버그 빌드 파일 및 앱 상수 추가&#10;&#10;- Android 디버그 빌드 관련 CMake 및 Gradle 파일 추가&#10;- 'AppCategories' 클래스에 카테고리 아이콘 및 서브카테고리 정의&#10;- 'AppConstants' 클래스에 이미지 캐시, UI, 폰트, 타임아웃 설정 추가&#10;- 새로운 화면 및 카테고리 구현에 필요한 리소스 준비 완료">
+      <change beforePath="$PROJECT_DIR$/ios/Podfile.lock" beforeDir="false" afterPath="$PROJECT_DIR$/ios/Podfile.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ios/Runner.xcodeproj/project.pbxproj" beforeDir="false" afterPath="$PROJECT_DIR$/ios/Runner.xcodeproj/project.pbxproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/main.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/main.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pubspec.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/pubspec.yaml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ClangdSettings">
+    <option name="formatViaClangd" value="false" />
+  </component>
+  <component name="ComposerSettings">
+    <execution />
+  </component>
+  <component name="FileEditorManager">
+    <leaf>
+      <file leaf-file-name="main.dart" pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/lib/main.dart">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="0">
+              <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+    </leaf>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Dart File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;BigNo219&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;git@github.com:BigNo219/public_clotehs_size_app.git&quot;,
+    &quot;accountId&quot;: &quot;5403174b-4013-4131-a82a-5b7d13068dcc&quot;
+  }
+}</component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="PhpWorkspaceProjectConfiguration" interpreter_name="PHP" />
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1
+}</component>
+  <component name="ProjectId" id="2ex6N57hIAWrYlyNVTh0QjWTv0Y" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectView">
+    <navigator currentView="ProjectPane" proportions="" version="1" />
+    <panes>
+      <pane id="ProjectPane">
+        <option name="show-excluded-files" value="false" />
+      </pane>
+    </panes>
+  </component>
+  <component name="ProjectViewState">
+    <option name="autoscrollFromSource" value="true" />
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Flutter.main.dart.executor&quot;: &quot;Debug&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;io.flutter.reload.alreadyRun&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/yangjinho/Projects/flutter/ddundddun&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;AndroidSdkUpdater&quot;,
+    &quot;show.migrate.to.gradle.popup&quot;: &quot;false&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/ios/Runner" />
+      <recent name="$PROJECT_DIR$/assets/fonts" />
+      <recent name="$PROJECT_DIR$" />
+      <recent name="$PROJECT_DIR$/android/app" />
+      <recent name="$PROJECT_DIR$/android/app/src/main/res" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/lib/page/delete" />
+      <recent name="$PROJECT_DIR$/ios/Runner/Assets.xcassets" />
+      <recent name="$PROJECT_DIR$/android/app/src/main/res" />
+      <recent name="$PROJECT_DIR$/ios/Runner" />
+      <recent name="$PROJECT_DIR$/lib/page" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-fbdcb00ec9e3-intellij.indexing.shared.core-IU-251.26927.53" />
+        <option value="bundled-js-predefined-d6986cc7102b-09060db00ec0-JavaScript-IU-251.26927.53" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="SwiftWorkspaceSettings">
+    <option name="detectedToolchain" value="true" />
+    <option name="toolchainPathValue" value="/Library/Developer/CommandLineTools" />
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="d06e057b-d589-4c48-85cf-65a198c25669" name="Changes" comment="" />
+      <created>1712833839225</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1712833839225</updated>
+      <workItem from="1714194168138" duration="3691000" />
+      <workItem from="1714197868631" duration="2755000" />
+      <workItem from="1714363334417" duration="267000" />
+      <workItem from="1714918532300" duration="214000" />
+      <workItem from="1714918753692" duration="10000" />
+      <workItem from="1714997162201" duration="5310000" />
+      <workItem from="1715008330028" duration="20000" />
+      <workItem from="1715166476510" duration="1924000" />
+      <workItem from="1715263077498" duration="5925000" />
+      <workItem from="1715304582915" duration="6770000" />
+      <workItem from="1715328324602" duration="1691000" />
+      <workItem from="1715330026633" duration="1997000" />
+      <workItem from="1715563996832" duration="739000" />
+      <workItem from="1726202767397" duration="902000" />
+      <workItem from="1726393416269" duration="776000" />
+      <workItem from="1729388779488" duration="258000" />
+      <workItem from="1729391997170" duration="1690000" />
+      <workItem from="1729403372130" duration="1029000" />
+      <workItem from="1729404475563" duration="4886000" />
+      <workItem from="1729489041613" duration="2279000" />
+      <workItem from="1729571991619" duration="2000" />
+      <workItem from="1733054187016" duration="603000" />
+      <workItem from="1734073003210" duration="261000" />
+      <workItem from="1734100315149" duration="2259000" />
+      <workItem from="1736903493090" duration="133000" />
+      <workItem from="1736904160669" duration="22000" />
+      <workItem from="1737083135305" duration="4245000" />
+      <workItem from="1737087476837" duration="12101000" />
+      <workItem from="1737239387015" duration="6519000" />
+      <workItem from="1740008140565" duration="65000" />
+      <workItem from="1745137019257" duration="1642000" />
+      <workItem from="1748396197231" duration="7386000" />
+      <workItem from="1752738849691" duration="825000" />
+      <workItem from="1752923014295" duration="3128000" />
+      <workItem from="1753227154550" duration="12000" />
+    </task>
+    <task id="LOCAL-00070" summary="Divider, Radio_group, Radio_modeling 객체 분리 및 구현">
+      <option name="closed" value="true" />
+      <created>1714753328209</created>
+      <option name="number" value="00070" />
+      <option name="presentableId" value="LOCAL-00070" />
+      <option name="project" value="LOCAL" />
+      <updated>1714753328209</updated>
+    </task>
+    <task id="LOCAL-00071" summary="불필요한 import삭제">
+      <option name="closed" value="true" />
+      <created>1714753337851</created>
+      <option name="number" value="00071" />
+      <option name="presentableId" value="LOCAL-00071" />
+      <option name="project" value="LOCAL" />
+      <updated>1714753337851</updated>
+    </task>
+    <task id="LOCAL-00072" summary=".env 파일은 코드에서 빼기">
+      <option name="closed" value="true" />
+      <created>1714836396676</created>
+      <option name="number" value="00072" />
+      <option name="presentableId" value="LOCAL-00072" />
+      <option name="project" value="LOCAL" />
+      <updated>1714836396676</updated>
+    </task>
+    <task id="LOCAL-00073" summary="사진 디테일 save 메소드에 Try {} catch{} 추가">
+      <option name="closed" value="true" />
+      <created>1714997779089</created>
+      <option name="number" value="00073" />
+      <option name="presentableId" value="LOCAL-00073" />
+      <option name="project" value="LOCAL" />
+      <updated>1714997779090</updated>
+    </task>
+    <task id="LOCAL-00074" summary="업데이트를 위한 버전 up">
+      <option name="closed" value="true" />
+      <created>1714997791860</created>
+      <option name="number" value="00074" />
+      <option name="presentableId" value="LOCAL-00074" />
+      <option name="project" value="LOCAL" />
+      <updated>1714997791860</updated>
+    </task>
+    <task id="LOCAL-00075" summary="&lt;Android&gt; 구동에 필요한 설정 파일 수정 완료">
+      <option name="closed" value="true" />
+      <created>1715059745478</created>
+      <option name="number" value="00075" />
+      <option name="presentableId" value="LOCAL-00075" />
+      <option name="project" value="LOCAL" />
+      <updated>1715059745478</updated>
+    </task>
+    <task id="LOCAL-00076" summary="&lt;Android&gt; 안드로이드 flutter기본 어플 아이콘 삭제">
+      <option name="closed" value="true" />
+      <created>1715059765987</created>
+      <option name="number" value="00076" />
+      <option name="presentableId" value="LOCAL-00076" />
+      <option name="project" value="LOCAL" />
+      <updated>1715059765987</updated>
+    </task>
+    <task id="LOCAL-00077" summary="&lt;Flutter&gt; Font 및 업데이트 설정 옵션 변경">
+      <option name="closed" value="true" />
+      <created>1715059798519</created>
+      <option name="number" value="00077" />
+      <option name="presentableId" value="LOCAL-00077" />
+      <option name="project" value="LOCAL" />
+      <updated>1715059798519</updated>
+    </task>
+    <task id="LOCAL-00078" summary="&lt;iOS&gt; Flutter 변경사항 적용">
+      <option name="closed" value="true" />
+      <created>1715059821156</created>
+      <option name="number" value="00078" />
+      <option name="presentableId" value="LOCAL-00078" />
+      <option name="project" value="LOCAL" />
+      <updated>1715059821156</updated>
+    </task>
+    <task id="LOCAL-00079" summary="&lt;Flutter&gt; 폰트 적용">
+      <option name="closed" value="true" />
+      <created>1715059832168</created>
+      <option name="number" value="00079" />
+      <option name="presentableId" value="LOCAL-00079" />
+      <option name="project" value="LOCAL" />
+      <updated>1715059832168</updated>
+    </task>
+    <task id="LOCAL-00080" summary="&lt;Flutter&gt; 설치한 폰트 적용">
+      <option name="closed" value="true" />
+      <created>1715059856419</created>
+      <option name="number" value="00080" />
+      <option name="presentableId" value="LOCAL-00080" />
+      <option name="project" value="LOCAL" />
+      <updated>1715059856419</updated>
+    </task>
+    <task id="LOCAL-00081" summary="&lt;Flutter&gt; 추간 사진 삭제 란 -&gt; 최근 사진 선택 삭제 추가">
+      <option name="closed" value="true" />
+      <created>1715059873939</created>
+      <option name="number" value="00081" />
+      <option name="presentableId" value="LOCAL-00081" />
+      <option name="project" value="LOCAL" />
+      <updated>1715059873939</updated>
+    </task>
+    <task id="LOCAL-00082" summary="&lt;Flutter&gt; 최근 사진 선택 삭제 추가 Page 구현">
+      <option name="closed" value="true" />
+      <created>1715059883341</created>
+      <option name="number" value="00082" />
+      <option name="presentableId" value="LOCAL-00082" />
+      <option name="project" value="LOCAL" />
+      <updated>1715059883341</updated>
+    </task>
+    <task id="LOCAL-00083" summary="&lt;Flutter&gt; 옷 카테고리 전면 수정">
+      <option name="closed" value="true" />
+      <created>1715066689190</created>
+      <option name="number" value="00083" />
+      <option name="presentableId" value="LOCAL-00083" />
+      <option name="project" value="LOCAL" />
+      <updated>1715066689190</updated>
+    </task>
+    <task id="LOCAL-00084" summary="&lt;Flutter&gt; 옷 카테고리 타이틀 TextStyle추가">
+      <option name="closed" value="true" />
+      <created>1715066703750</created>
+      <option name="number" value="00084" />
+      <option name="presentableId" value="LOCAL-00084" />
+      <option name="project" value="LOCAL" />
+      <updated>1715066703750</updated>
+    </task>
+    <task id="LOCAL-00085" summary="&lt;Flutter&gt; 카테고리 선택 메뉴 화면 Style 및 카테고리 전면 수정">
+      <option name="closed" value="true" />
+      <created>1715066734479</created>
+      <option name="number" value="00085" />
+      <option name="presentableId" value="LOCAL-00085" />
+      <option name="project" value="LOCAL" />
+      <updated>1715066734479</updated>
+    </task>
+    <task id="LOCAL-00086" summary="&lt;Flutter&gt; 최근 사진 선택 삭제 - Cloudinary 삭제 적용">
+      <option name="closed" value="true" />
+      <created>1715066756437</created>
+      <option name="number" value="00086" />
+      <option name="presentableId" value="LOCAL-00086" />
+      <option name="project" value="LOCAL" />
+      <updated>1715066756437</updated>
+    </task>
+    <task id="LOCAL-00087" summary="&lt;Flutter&gt; 한글 Text Style 전면 수정">
+      <option name="closed" value="true" />
+      <created>1715066784898</created>
+      <option name="number" value="00087" />
+      <option name="presentableId" value="LOCAL-00087" />
+      <option name="project" value="LOCAL" />
+      <updated>1715066784898</updated>
+    </task>
+    <task id="LOCAL-00088" summary="&lt;Flutter&gt; 카테고리 수정 적용 및 Font Style적용">
+      <option name="closed" value="true" />
+      <created>1715066855559</created>
+      <option name="number" value="00088" />
+      <option name="presentableId" value="LOCAL-00088" />
+      <option name="project" value="LOCAL" />
+      <updated>1715066855560</updated>
+    </task>
+    <task id="LOCAL-00089" summary="&lt;iOS&gt; TestFlight Upload 를 위한 설정 적용 완료">
+      <option name="closed" value="true" />
+      <created>1715066876918</created>
+      <option name="number" value="00089" />
+      <option name="presentableId" value="LOCAL-00089" />
+      <option name="project" value="LOCAL" />
+      <updated>1715066876919</updated>
+    </task>
+    <task id="LOCAL-00090" summary="&lt;Flutter&gt; Recent Page 출력 이미지 갯수 10 -&gt; 20">
+      <option name="closed" value="true" />
+      <created>1715164697464</created>
+      <option name="number" value="00090" />
+      <option name="presentableId" value="LOCAL-00090" />
+      <option name="project" value="LOCAL" />
+      <updated>1715164697464</updated>
+    </task>
+    <task id="LOCAL-00091" summary="&lt;Flutter&gt; Seasons 옵션 다중 선택 가능 하게 수정하는 작업">
+      <option name="closed" value="true" />
+      <created>1715164719566</created>
+      <option name="number" value="00091" />
+      <option name="presentableId" value="LOCAL-00091" />
+      <option name="project" value="LOCAL" />
+      <updated>1715164719566</updated>
+    </task>
+    <task id="LOCAL-00092" summary="&lt;iOS&gt; 파일 잘못 건들여서 깨짐에 init작업">
+      <option name="closed" value="true" />
+      <created>1715164736736</created>
+      <option name="number" value="00092" />
+      <option name="presentableId" value="LOCAL-00092" />
+      <option name="project" value="LOCAL" />
+      <updated>1715164736736</updated>
+    </task>
+    <task id="LOCAL-00093" summary="&lt;iOS&gt; 파일 잘못 건들여서 깨짐에 init작업 ( 삭제 파일 )">
+      <option name="closed" value="true" />
+      <created>1715164743785</created>
+      <option name="number" value="00093" />
+      <option name="presentableId" value="LOCAL-00093" />
+      <option name="project" value="LOCAL" />
+      <updated>1715164743785</updated>
+    </task>
+    <task id="LOCAL-00094" summary="&lt;Flutter&gt; ShoppingMall Filter추가를 위한 setSelected 추가">
+      <option name="closed" value="true" />
+      <created>1715266612789</created>
+      <option name="number" value="00094" />
+      <option name="presentableId" value="LOCAL-00094" />
+      <option name="project" value="LOCAL" />
+      <updated>1715266612789</updated>
+    </task>
+    <task id="LOCAL-00095" summary="&lt;Flutter&gt; ShoppingMall Filter 추가를 위한 카테고리 추가">
+      <option name="closed" value="true" />
+      <created>1715266627268</created>
+      <option name="number" value="00095" />
+      <option name="presentableId" value="LOCAL-00095" />
+      <option name="project" value="LOCAL" />
+      <updated>1715266627268</updated>
+    </task>
+    <task id="LOCAL-00096" summary="&lt;Flutter&gt; ShoppingMall Filter 기능 구현 완료">
+      <option name="closed" value="true" />
+      <created>1715266640883</created>
+      <option name="number" value="00096" />
+      <option name="presentableId" value="LOCAL-00096" />
+      <option name="project" value="LOCAL" />
+      <updated>1715266640883</updated>
+    </task>
+    <task id="LOCAL-00097" summary="&lt;Flutter&gt; ShoppingMall Filter 데이터 삽입 부분 추가">
+      <option name="closed" value="true" />
+      <created>1715266648430</created>
+      <option name="number" value="00097" />
+      <option name="presentableId" value="LOCAL-00097" />
+      <option name="project" value="LOCAL" />
+      <updated>1715266648430</updated>
+    </task>
+    <task id="LOCAL-00098" summary="&lt;Flutter&gt; 최근 사진에 ShoppingMall Filter 추가">
+      <option name="closed" value="true" />
+      <created>1715327971210</created>
+      <option name="number" value="00098" />
+      <option name="presentableId" value="LOCAL-00098" />
+      <option name="project" value="LOCAL" />
+      <updated>1715327971211</updated>
+    </task>
+    <task id="LOCAL-00099" summary="&lt;Flutter&gt; shoppingMall null 값 처리">
+      <option name="closed" value="true" />
+      <created>1715327984173</created>
+      <option name="number" value="00099" />
+      <option name="presentableId" value="LOCAL-00099" />
+      <option name="project" value="LOCAL" />
+      <updated>1715327984173</updated>
+    </task>
+    <task id="LOCAL-00100" summary="&lt;iOS&gt; Pods_Runner.framework ReBuild">
+      <option name="closed" value="true" />
+      <created>1715328009197</created>
+      <option name="number" value="00100" />
+      <option name="presentableId" value="LOCAL-00100" />
+      <option name="project" value="LOCAL" />
+      <updated>1715328009197</updated>
+    </task>
+    <task id="LOCAL-00101" summary="&lt;Flutter&gt; main.dart파일 RecentPhotoPageModel 불러오는 방식 변경">
+      <option name="closed" value="true" />
+      <created>1715328026384</created>
+      <option name="number" value="00101" />
+      <option name="presentableId" value="LOCAL-00101" />
+      <option name="project" value="LOCAL" />
+      <updated>1715328026384</updated>
+    </task>
+    <task id="LOCAL-00102" summary="&lt;Flutter&gt; 최근 사진 삭제시 불러 오는 갯수 변경 및 화면 전환시 캐시 삭제">
+      <option name="closed" value="true" />
+      <created>1715328045156</created>
+      <option name="number" value="00102" />
+      <option name="presentableId" value="LOCAL-00102" />
+      <option name="project" value="LOCAL" />
+      <updated>1715328045156</updated>
+    </task>
+    <task id="LOCAL-00103" summary="&lt;Flutter&gt; 들여쓰기 맞추기">
+      <option name="closed" value="true" />
+      <created>1715328065625</created>
+      <option name="number" value="00103" />
+      <option name="presentableId" value="LOCAL-00103" />
+      <option name="project" value="LOCAL" />
+      <updated>1715328065625</updated>
+    </task>
+    <task id="LOCAL-00104" summary="&lt;Flutter&gt; NON-BETTER -&gt; NONBETTER 인식 가능하게끔 변경">
+      <option name="closed" value="true" />
+      <created>1715328076835</created>
+      <option name="number" value="00104" />
+      <option name="presentableId" value="LOCAL-00104" />
+      <option name="project" value="LOCAL" />
+      <updated>1715328076835</updated>
+    </task>
+    <task id="LOCAL-00105" summary="&lt;iOS&gt; iOS Pod Update 진행">
+      <option name="closed" value="true" />
+      <created>1715329095679</created>
+      <option name="number" value="00105" />
+      <option name="presentableId" value="LOCAL-00105" />
+      <option name="project" value="LOCAL" />
+      <updated>1715329095680</updated>
+    </task>
+    <task id="LOCAL-00106" summary="&lt;Flutter&gt; 이미지 출력 갯수 수정">
+      <option name="closed" value="true" />
+      <created>1715565028448</created>
+      <option name="number" value="00106" />
+      <option name="presentableId" value="LOCAL-00106" />
+      <option name="project" value="LOCAL" />
+      <updated>1715565028448</updated>
+    </task>
+    <task id="LOCAL-00107" summary="&lt;Flutter&gt; 이미지 출력 갯수 수정">
+      <option name="closed" value="true" />
+      <created>1715565037807</created>
+      <option name="number" value="00107" />
+      <option name="presentableId" value="LOCAL-00107" />
+      <option name="project" value="LOCAL" />
+      <updated>1715565037807</updated>
+    </task>
+    <task id="LOCAL-00108" summary="&lt;Flutter&gt; Category_page 최신순 정렬">
+      <option name="closed" value="true" />
+      <created>1718084239631</created>
+      <option name="number" value="00108" />
+      <option name="presentableId" value="LOCAL-00108" />
+      <option name="project" value="LOCAL" />
+      <updated>1718084239632</updated>
+    </task>
+    <task id="LOCAL-00109" summary="&lt;Flutter&gt; Category_page 최신순 정렬">
+      <option name="closed" value="true" />
+      <created>1718530774921</created>
+      <option name="number" value="00109" />
+      <option name="presentableId" value="LOCAL-00109" />
+      <option name="project" value="LOCAL" />
+      <updated>1718530774921</updated>
+    </task>
+    <task id="LOCAL-00110" summary="feat: pubspec.lock 내 의존성 패키지 버전 업데이트&#10;&#10;- 여러 패키지의 최신 버전으로 업데이트: firebase_auth, cloud_firestore 등&#10;- 업데이트된 패키지: flutterfire_internals, dio, camera 등&#10;- 성능 향상 및 신규 기능 지원을 위해 의존성 최신화">
+      <option name="closed" value="true" />
+      <created>1737085521125</created>
+      <option name="number" value="00110" />
+      <option name="presentableId" value="LOCAL-00110" />
+      <option name="project" value="LOCAL" />
+      <updated>1737085521125</updated>
+    </task>
+    <task id="LOCAL-00111" summary="refactor: 이미지 캐싱 로직 최적화 및 모듈화&#10;&#10;- OptimizedCachedImage 위젯 생성으로 이미지 캐싱 코드 반복 제거&#10;- CachedNetworkImage를 OptimizedCachedImage로 대체하여 일관성 확보&#10;- 메모리 사용량 감소를 위해 PaintingBinding의 imageCache 설정 조정&#10;- Cloudinary 업로드 URL에 transformation 파라미터 추가로 이미지 품질 최적화">
+      <option name="closed" value="true" />
+      <created>1737086877769</created>
+      <option name="number" value="00111" />
+      <option name="presentableId" value="LOCAL-00111" />
+      <option name="project" value="LOCAL" />
+      <updated>1737086877769</updated>
+    </task>
+    <task id="LOCAL-00112" summary="refactor: 이미지 초기 로드 및 추가 로드 로직 개선&#10;&#10;- 초기 로드 시 더 많은 이미지 로드하도록 fetchImages 로직 수정&#10;- fetchImages 메서드에 초기 로드 플래그(isInitialLoad) 추가&#10;- resetImages 메서드에서 초기 로드 플래그 전달하도록 수정&#10;- 불필요한 CachedNetworkImage import 제거">
+      <option name="closed" value="true" />
+      <created>1737087323020</created>
+      <option name="number" value="00112" />
+      <option name="presentableId" value="LOCAL-00112" />
+      <option name="project" value="LOCAL" />
+      <updated>1737087323020</updated>
+    </task>
+    <task id="LOCAL-00113" summary="refactor: 사진 삭제 페이지 구조 개선 및 코드 재사용성 향상&#10;&#10;- 사진 삭제 관련 페이지 디렉토리 구조 정리 및 파일 위치 변경&#10;- 삭제 기능 관련 코드 ImageDeletionMixin으로 추출 및 재사용성 강화&#10;- 선택 가능한 이미지 그리드 SelectableImageGrid 위젯으로 공통화&#10;- 삭제 확인 대화상자 showDeleteConfirmationDialog로 모듈화&#10;- UI 개선 및 코드 중복 제거로 유지보수성 향상">
+      <option name="closed" value="true" />
+      <created>1737089644607</created>
+      <option name="number" value="00113" />
+      <option name="presentableId" value="LOCAL-00113" />
+      <option name="project" value="LOCAL" />
+      <updated>1737089644607</updated>
+    </task>
+    <task id="LOCAL-00114" summary="add: 환경 변수 설정 파일 .env.example 추가&#10;&#10;- API_KEY, API_SECRET 등 필수 환경 변수 템플릿 추가&#10;- Cloudinary 및 앱 설정 관련 변수 포함&#10;- 신규 개발자 및 배포 환경 설정 편의성 제공">
+      <option name="closed" value="true" />
+      <created>1737089806194</created>
+      <option name="number" value="00114" />
+      <option name="presentableId" value="LOCAL-00114" />
+      <option name="project" value="LOCAL" />
+      <updated>1737089806194</updated>
+    </task>
+    <task id="LOCAL-00115" summary="feat: Cloudinary 이미지 업로드 방식 개선 및 로딩 UX 추가&#10;&#10;- Cloudinary 이미지 업로드를 CloudinaryPublic에서 http 패키지를 사용하는 방식으로 변경&#10;- 업로드 진행 중 로딩 다이얼로그 추가&#10;- 업로드 성공 시 미리보기와 저장 완료 메시지 표시&#10;- 업로드 오류 대응 로직 추가&#10;&#10;refactor: Xcode 설정 및 프로젝트 버전 관리 개선&#10;&#10;- iOS 프로젝트에서 ENABLE_BITCODE 설정 수정&#10;- 앱 마케팅 버전 및 빌드 번호 1.1.0으로 업데이트&#10;- Xcode xcconfig 파일 구조 및 include 문법 정리&#10;&#10;chore: pubspec 파일에 http 의존성 추가 및 pubspec.lock 갱신&#10;&#10;perf: CachedNetworkImage 메모리 캐시 크기 150x150으로 상향 조정">
+      <option name="closed" value="true" />
+      <created>1737243930563</created>
+      <option name="number" value="00115" />
+      <option name="presentableId" value="LOCAL-00115" />
+      <option name="project" value="LOCAL" />
+      <updated>1737243930563</updated>
+    </task>
+    <task id="LOCAL-00116" summary="feat: 앱 버전 업데이트 2.0.0으로 변경&#10;&#10;- pubspec.yaml 및 iOS 프로젝트 파일의 버전 번호 수정&#10;- 앱 기능 및 마케팅 버전에 맞게 버전 관리 체계 업데이트">
+      <option name="closed" value="true" />
+      <created>1737245472805</created>
+      <option name="number" value="00116" />
+      <option name="presentableId" value="LOCAL-00116" />
+      <option name="project" value="LOCAL" />
+      <updated>1737245472805</updated>
+    </task>
+    <task id="LOCAL-00117" summary="feat: 이미지 삭제 및 새로고침 기능 추가&#10;&#10;- PhotoPage에서 이미지 삭제 로직 및 UI 추가.&#10;- RecentPhotosPage에서 RefreshIndicator 도입 및 새로고침 기능 구현.&#10;- ScrollController를 통한 무한 스크롤 및 새로고침 지원.&#10;- pubspec.yaml에서 버전 업데이트(2.0.0 → 2.0.1).">
+      <option name="closed" value="true" />
+      <created>1737246932137</created>
+      <option name="number" value="00117" />
+      <option name="presentableId" value="LOCAL-00117" />
+      <option name="project" value="LOCAL" />
+      <updated>1737246932137</updated>
+    </task>
+    <task id="LOCAL-00118" summary="feat: 기본 프로젝트 디버그 빌드 파일 및 앱 상수 추가&#10;&#10;- Android 디버그 빌드 관련 CMake 및 Gradle 파일 추가&#10;- 'AppCategories' 클래스에 카테고리 아이콘 및 서브카테고리 정의&#10;- 'AppConstants' 클래스에 이미지 캐시, UI, 폰트, 타임아웃 설정 추가&#10;- 새로운 화면 및 카테고리 구현에 필요한 리소스 준비 완료">
+      <option name="closed" value="true" />
+      <created>1748412902165</created>
+      <option name="number" value="00118" />
+      <option name="presentableId" value="LOCAL-00118" />
+      <option name="project" value="LOCAL" />
+      <updated>1748412902166</updated>
+    </task>
+    <option name="localTasksCounter" value="119" />
+    <servers />
+  </component>
+  <component name="ToolWindowManager">
+    <editor active="true" />
+    <layout>
+      <window_info id="Project" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="0" side_tool="false" content_ui="combo" />
+    </layout>
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="main" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="&lt;Flutter&gt; ShoppingMall Filter 추가를 위한 카테고리 추가" />
+    <MESSAGE value="&lt;Flutter&gt; ShoppingMall Filter 기능 구현 완료" />
+    <MESSAGE value="&lt;Flutter&gt; ShoppingMall Filter 데이터 삽입 부분 추가" />
+    <MESSAGE value="&lt;Flutter&gt; 최근 사진에 ShoppingMall Filter 추가" />
+    <MESSAGE value="&lt;Flutter&gt; shoppingMall null 값 처리" />
+    <MESSAGE value="&lt;iOS&gt; Pods_Runner.framework ReBuild" />
+    <MESSAGE value="&lt;Flutter&gt; main.dart파일 RecentPhotoPageModel 불러오는 방식 변경" />
+    <MESSAGE value="&lt;Flutter&gt; 최근 사진 삭제시 불러 오는 갯수 변경 및 화면 전환시 캐시 삭제" />
+    <MESSAGE value="&lt;Flutter&gt; 들여쓰기 맞추기" />
+    <MESSAGE value="&lt;Flutter&gt; NON-BETTER -&gt; NONBETTER 인식 가능하게끔 변경" />
+    <MESSAGE value="&lt;iOS&gt; iOS Pod Update 진행" />
+    <MESSAGE value="&lt;Flutter&gt; 이미지 출력 갯수 수정" />
+    <MESSAGE value="&lt;Flutter&gt; Category_page 최신순 정렬" />
+    <MESSAGE value="Update dependencies in pubspec.lock to their latest versions&#10;&#10;Upgraded several packages to newer versions, including `camera`, `cached_network_image`, `firebase_core`, and more. This ensures compatibility with newer features, improves performance, and resolves any potential issues present in older versions." />
+    <MESSAGE value="feat: pubspec.lock 내 의존성 패키지 버전 업데이트&#10;&#10;- 여러 패키지의 최신 버전으로 업데이트: firebase_auth, cloud_firestore 등&#10;- 업데이트된 패키지: flutterfire_internals, dio, camera 등&#10;- 성능 향상 및 신규 기능 지원을 위해 의존성 최신화" />
+    <MESSAGE value="refactor: 이미지 캐싱 로직 최적화 및 모듈화&#10;&#10;- OptimizedCachedImage 위젯 생성으로 이미지 캐싱 코드 반복 제거&#10;- CachedNetworkImage를 OptimizedCachedImage로 대체하여 일관성 확보&#10;- 메모리 사용량 감소를 위해 PaintingBinding의 imageCache 설정 조정&#10;- Cloudinary 업로드 URL에 transformation 파라미터 추가로 이미지 품질 최적화" />
+    <MESSAGE value="refactor: 이미지 초기 로드 및 추가 로드 로직 개선&#10;&#10;- 초기 로드 시 더 많은 이미지 로드하도록 fetchImages 로직 수정&#10;- fetchImages 메서드에 초기 로드 플래그(isInitialLoad) 추가&#10;- resetImages 메서드에서 초기 로드 플래그 전달하도록 수정&#10;- 불필요한 CachedNetworkImage import 제거" />
+    <MESSAGE value="refactor: 사진 삭제 페이지 구조 개선 및 코드 재사용성 향상&#10;&#10;- 사진 삭제 관련 페이지 디렉토리 구조 정리 및 파일 위치 변경&#10;- 삭제 기능 관련 코드 ImageDeletionMixin으로 추출 및 재사용성 강화&#10;- 선택 가능한 이미지 그리드 SelectableImageGrid 위젯으로 공통화&#10;- 삭제 확인 대화상자 showDeleteConfirmationDialog로 모듈화&#10;- UI 개선 및 코드 중복 제거로 유지보수성 향상" />
+    <MESSAGE value="add: 환경 변수 설정 파일 .env.example 추가&#10;&#10;- API_KEY, API_SECRET 등 필수 환경 변수 템플릿 추가&#10;- Cloudinary 및 앱 설정 관련 변수 포함&#10;- 신규 개발자 및 배포 환경 설정 편의성 제공" />
+    <MESSAGE value="feat: Cloudinary 이미지 업로드 방식 개선 및 로딩 UX 추가&#10;&#10;- Cloudinary 이미지 업로드를 CloudinaryPublic에서 http 패키지를 사용하는 방식으로 변경&#10;- 업로드 진행 중 로딩 다이얼로그 추가&#10;- 업로드 성공 시 미리보기와 저장 완료 메시지 표시&#10;- 업로드 오류 대응 로직 추가&#10;&#10;refactor: Xcode 설정 및 프로젝트 버전 관리 개선&#10;&#10;- iOS 프로젝트에서 ENABLE_BITCODE 설정 수정&#10;- 앱 마케팅 버전 및 빌드 번호 1.1.0으로 업데이트&#10;- Xcode xcconfig 파일 구조 및 include 문법 정리&#10;&#10;chore: pubspec 파일에 http 의존성 추가 및 pubspec.lock 갱신&#10;&#10;perf: CachedNetworkImage 메모리 캐시 크기 150x150으로 상향 조정" />
+    <MESSAGE value="feat: 앱 버전 업데이트 2.0.0으로 변경&#10;&#10;- pubspec.yaml 및 iOS 프로젝트 파일의 버전 번호 수정&#10;- 앱 기능 및 마케팅 버전에 맞게 버전 관리 체계 업데이트" />
+    <MESSAGE value="feat: 이미지 삭제 및 새로고침 기능 추가&#10;&#10;- PhotoPage에서 이미지 삭제 로직 및 UI 추가.&#10;- RecentPhotosPage에서 RefreshIndicator 도입 및 새로고침 기능 구현.&#10;- ScrollController를 통한 무한 스크롤 및 새로고침 지원.&#10;- pubspec.yaml에서 버전 업데이트(2.0.0 → 2.0.1)." />
+    <MESSAGE value="feat: 이미지 삭제 및 새로고침 기능 추가&#10;&#10;- PhotoPage에서 이미지 삭제 로직 및 UI 추가&#10;- RecentPhotosPage에서 RefreshIndicator 도입 및 새로고침 기능 구현&#10;- ScrollController를 통한 무한 스크롤과 새로고침 지원&#10;- pubspec.yaml에서 버전 업데이트 (2.0.0 → 2.0.1)" />
+    <MESSAGE value="fix: Android 및 iOS 번들 버전 코드 및 빌드 번호 업데이트&#10;&#10;- Android versionCode를 1에서 2로 수정&#10;- iOS bundle_build_number를 1에서 2로 수정&#10;- 배포 시 최신 버전 인식을 위한 빌드 정보 업데이트" />
+    <MESSAGE value="feat: 기본 프로젝트 디버그 빌드 파일 및 앱 상수 추가&#10;&#10;- Android 디버그 빌드 관련 CMake 및 Gradle 파일 추가&#10;- 'AppCategories' 클래스에 카테고리 아이콘 및 서브카테고리 정의&#10;- 'AppConstants' 클래스에 이미지 캐시, UI, 폰트, 타임아웃 설정 추가&#10;- 새로운 화면 및 카테고리 구현에 필요한 리소스 준비 완료" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: 기본 프로젝트 디버그 빌드 파일 및 앱 상수 추가&#10;&#10;- Android 디버그 빌드 관련 CMake 및 Gradle 파일 추가&#10;- 'AppCategories' 클래스에 카테고리 아이콘 및 서브카테고리 정의&#10;- 'AppConstants' 클래스에 이미지 캐시, UI, 폰트, 타임아웃 설정 추가&#10;- 새로운 화면 및 카테고리 구현에 필요한 리소스 준비 완료" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <default-breakpoints>
+        <breakpoint type="dart-exception" />
+      </default-breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+</project>
