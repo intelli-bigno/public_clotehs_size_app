@@ -57,7 +57,7 @@ flutter:
 # android 관련 설정
 android:
   bundle:
-    versionCode: 2
+    versionCode: 3
     versionName: 2.0.1
 # iOS 관련 설정
 ios:
